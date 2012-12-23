@@ -1,3 +1,3 @@
 - [Build LLVM with MinGW32 and MSYS](/valtron/owl/wiki/Build-LLVM-with-MinGW32-and-MSYS)
 - [Build LLVM with VS](/valtron/owl/wiki/Build-LLVM-with-VS)
-- [Install llvmpy with MinGW32](/valtron/owl/wiki/Install-llvmpy-on-Windows)
+- [Install llvmpy with MinGW32](/valtron/owl/wiki/Install-llvmpy-with-MinGW32)
