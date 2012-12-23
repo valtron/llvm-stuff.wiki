@@ -1,6 +1,6 @@
 ## Build LLVM with MinGW32 and MSYS
 - download llvm source into llvm.src/
-- if you also want to build clang/++ there are some changes that need to be made to the code
+- if you also want to build clang/++ there are some changes that need to be made to the code (http://stackoverflow.com/questions/6525245/getting-clang-to-work-on-windows)
   - open up llvm-src/tools/clang/lib/Frontend/InitHeaderSearch.cpp
   - Go to around line 388
   - Check if the version of gcc that you are using with mingw has been added to the include search paths
