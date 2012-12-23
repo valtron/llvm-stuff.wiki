@@ -1,6 +1,28 @@
 ## Build LLVM with MinGW32 and MSYS
-
 - download llvm source into llvm.src/
+- if you also want to build clang/++ there are some changes that need to be made to the code
+  - open up llvm-src/tools/clang/lib/Frontend/InitHeaderSearch.cpp
+  - Go to around line 388
+  - Check if the version of gcc that you are using with mingw has been added to the include search paths
+  - If not add (for example if gcc is 4.7.2):
+
+```
+AddMinGW64CXXPaths(HSOpts.ResourceDir, "4.7.2");
+AddMinGWCPlusPlusIncludePaths("c:/MinGW/lib/gcc", "mingw32", "4.7.2");
+```
+
+- To fix a later issue with llvm-config (http://llvm.org/bugs/show_bug.cgi?id=3347)
+  - open up llvm-src/tools/llvm-config/llvm-config.cpp
+  - Around line 279 there should be code that looks like:
+```
+OS << "-L" << ActiveLibDir << ' ' << LLVM_LDFLAGS
+           << ' ' << LLVM_SYSTEM_LIBS << '\n';
+```
+Change to 
+```
+OS << "-L" << ActiveLibDir << ' ' << LLVM_SYSTEM_LIBS << ' ' << LLVM_LDFLAGS << '\n';
+```
+
 - create llvm.build/
 - install MinGW
 - add MinGW/bin, MinGW/msys/1.0/bin to path
