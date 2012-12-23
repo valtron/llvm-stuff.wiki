@@ -18,6 +18,6 @@ AddMinGWCPlusPlusIncludePaths("c:/MinGW/lib/gcc", "mingw32", "4.7.2");
   - `--disable-docs` because "groff" isn't present in MinGW
   - `--enable-targets` because I only need x86
 - run `make all install`
+- LLVM should now be built. Add `C:\LLVM\llvm-{version}\bin` to your path.
 
-LLVM should now be built.
 At this point, I managed to compile, link and run the [Kaleidoscope example](http://www.llvm.org/releases/3.1/docs/tutorial/LangImpl3.html).
