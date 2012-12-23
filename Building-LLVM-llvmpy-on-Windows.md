@@ -5,23 +5,23 @@
   - Go to around line 388
   - Check if the version of gcc that you are using with mingw has been added to the include search paths
   - If not add (for example if gcc is 4.7.2):
-
 ```
 AddMinGW64CXXPaths(HSOpts.ResourceDir, "4.7.2");
 AddMinGWCPlusPlusIncludePaths("c:/MinGW/lib/gcc", "mingw32", "4.7.2");
 ```
 
-- To fix a later issue with llvm-config (http://llvm.org/bugs/show_bug.cgi?id=3347)
-  - open up llvm-src/tools/llvm-config/llvm-config.cpp
+- To fix a later issue with llvm-config ([bug](http://llvm.org/bugs/show_bug.cgi?id=3347) and [thread](http://comments.gmane.org/gmane.comp.compilers.llvm.devel/34480))
+  - Open up llvm-src/tools/llvm-config/llvm-config.cpp
   - Around line 279 there should be code that looks like:
 ```
 OS << "-L" << ActiveLibDir << ' ' << LLVM_LDFLAGS
            << ' ' << LLVM_SYSTEM_LIBS << '\n';
 ```
-Change to 
+  - Change to
 ```
 OS << "-L" << ActiveLibDir << ' ' << LLVM_SYSTEM_LIBS << ' ' << LLVM_LDFLAGS << '\n';
 ```
+  - The '-lLLVM*' flags need to be before the '-l*' flags when linking with the built llvm libs, otherwise you'll get linking errors.
 
 - create llvm.build/
 - install MinGW
@@ -34,12 +34,7 @@ OS << "-L" << ActiveLibDir << ' ' << LLVM_SYSTEM_LIBS << ' ' << LLVM_LDFLAGS << 
 - run "make all install"
 
 LLVM should now be built.
-However, there will be linking issues if you try compiling with it using `llvm-config ...` to pass arguments to GCC.
-This bug describes the problem: http://llvm.org/bugs/show_bug.cgi?id=3347
-Instead of using `llvm-config ...` in GCC, print the output from llvm-config, and reorder the libs so that -lLLVM* libs are BEFORE all the other -l* libs.
-See this thread: http://comments.gmane.org/gmane.comp.compilers.llvm.devel/34480
-
-At this point, I managed to compile, link and run the Kaleidoscope example: http://www.llvm.org/releases/3.1/docs/tutorial/LangImpl3.html
+At this point, I managed to compile, link and run the [Kaleidoscope example](http://www.llvm.org/releases/3.1/docs/tutorial/LangImpl3.html).
 
 ## Build LLVM with VS
 
