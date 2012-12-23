@@ -8,20 +8,7 @@
 AddMinGW64CXXPaths(HSOpts.ResourceDir, "4.7.2");
 AddMinGWCPlusPlusIncludePaths("c:/MinGW/lib/gcc", "mingw32", "4.7.2");
 ```
-
-- To fix a later issue with llvm-config ([bug](http://llvm.org/bugs/show_bug.cgi?id=3347) and [thread](http://comments.gmane.org/gmane.comp.compilers.llvm.devel/34480))
-  - Open up llvm-src/tools/llvm-config/llvm-config.cpp
-  - Around line 279 there should be code that looks like:
-```
-OS << "-L" << ActiveLibDir << ' ' << LLVM_LDFLAGS
-           << ' ' << LLVM_SYSTEM_LIBS << '\n';
-```
-  - Change to
-```
-OS << "-L" << ActiveLibDir << ' ' << LLVM_SYSTEM_LIBS << ' ' << LLVM_LDFLAGS << '\n';
-```
-  - The '-lLLVM*' flags need to be before the '-l*' flags when linking with the built llvm libs, otherwise you'll get linking errors.
-
+- To fix a later issue with llvm-config, [do this](/valtron/owl/wiki/Patching-llvm-config.cpp-to-fix-a-bug)
 - create llvm.build/
 - install MinGW
 - add MinGW/bin, MinGW/msys/1.0/bin to path
