@@ -1,5 +1,5 @@
 - Install MinGW
-- Add MinGW/bin, MinGW/msys/1.0/bin to path
+- Add `C:/MinGW/bin`, `C:/MinGW/msys/1.0/bin` to your path
 - Download llvm source into `llvm.src`
 - If you also want to build clang/++ there are some changes that need to be made to the code ([see here](http://stackoverflow.com/questions/6525245/getting-clang-to-work-on-windows))
   - Open `llvm-src/tools/clang/lib/Frontend/InitHeaderSearch.cpp`
