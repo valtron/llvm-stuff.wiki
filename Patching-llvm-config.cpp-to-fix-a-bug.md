@@ -1,6 +1,6 @@
 **See this [bug](http://llvm.org/bugs/show_bug.cgi?id=3347) and [thread](http://comments.gmane.org/gmane.comp.compilers.llvm.devel/34480).**
 
-Once you get LLVM built, you typically use `llvm-config` with various options to compile a project that uses llvm. For example, ``gcc -g -O3 toy.cpp `llvm-config --cppflags --ldflags --libs core` -o toy``.
+Once you get LLVM built, you typically use `llvm-config` with various options to compile a project that uses llvm. For example, ``g++ -g -O3 toy.cpp `llvm-config --cppflags --ldflags --libs core` -o toy``.
 
 `--libs` prints out LLVM libs. `--ldflags` prints out some linker flags as well as some system libs (like `-lpthread -lm`, among others). However, you'll get linker errors if the system libs are specified before the LLVM libs. Simply specifying `--ldflags` after `--libs` won't work.
 
