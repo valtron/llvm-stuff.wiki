@@ -1,3 +1,9 @@
+Install prebuilt
+----------------
+LLVMPy can be downloaded as a prebuilt executable from http://www.lfd.uci.edu/~gohlke/pythonlibs/
+
+Building from source
+--------------------
 - add `C:\LLVM\llvm-{version}\bin` to your path
 - `pip install -e git+git://github.com/llvmpy/llvmpy.git#egg=llvmpy`
 - it'll fail; `cd` into `src/llvmpy`
