@@ -1,6 +1,6 @@
 Install prebuilt
 ----------------
-LLVMPy can be downloaded as a prebuilt executable from http://www.lfd.uci.edu/~gohlke/pythonlibs/
+LLVMPy can be downloaded as a prebuilt executable from http://www.lfd.uci.edu/~gohlke/pythonlibs/ (works for me) or from https://github.com/dand-oss/numba-windows-binaries (crashes for me).
 
 Building from source
 --------------------
