@@ -12,7 +12,7 @@ AddMinGWCPlusPlusIncludePaths("c:/MinGW/lib/gcc", "mingw32", "4.7.2");
 ```
 - To fix a later issue with llvm-config, [do this](/valtron/owl/wiki/Patching-llvm-config.cpp-to-fix-a-bug)
 - Create folder `llvm.build`
-- Open msys and `cd` into `llvm.build`
+- Open the windows command line (not msys!) and `cd` into `llvm.build`
 - Run `../llvm.src/configure --prefix=C:/LLVM/llvm-{version} --enable-pic --enable-optimized --disable-docs --enable-targets=x86`
   - `--prefix` MUST use forward slashes (otherwise you'll run into escape issues during make)
   - `--disable-docs` because "groff" isn't present in MinGW
