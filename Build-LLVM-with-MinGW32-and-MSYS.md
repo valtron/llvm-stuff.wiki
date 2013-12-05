@@ -13,11 +13,12 @@ AddMinGWCPlusPlusIncludePaths("c:/MinGW/lib/gcc", "mingw32", "4.7.2");
 - To fix a later issue with llvm-config, [do this](/valtron/owl/wiki/Patching-llvm-config.cpp-to-fix-a-bug)
 - Create folder `llvm.build`
 - Open the windows command line (not msys!) and `cd` into `llvm.build`
-- Run `../llvm.src/configure --prefix=C:/LLVM/llvm-{version} --enable-pic --enable-optimized --disable-docs --enable-targets=x86`
+- Run `../llvm.src/configure --prefix=C:/LLVM/llvm-{version} --enable-pic --enable-optimized --disable-docs --enable-targets=x86,cpp`
   - `--prefix` MUST use forward slashes (otherwise you'll run into escape issues during make)
   - `--disable-docs` because "groff" isn't present in MinGW
-  - `--enable-targets` because I only need x86
-- run `make all install`
+  - `--enable-targets` because I only need x86; cpp is useful for seeing C++ API calls that produce a given IR using `llc -O0 -march=cpp file.ir`
+- run `make all`; should have no problems
+- run `make install`; I get a problem about it not being able to create `Intrinsics.gen` because the folders don't exist; create them manually then re-run
 - LLVM should now be built. Add `C:\LLVM\llvm-{version}\bin` to your path.
 
 At this point, I managed to compile, link and run the [Kaleidoscope example](http://www.llvm.org/releases/3.1/docs/tutorial/LangImpl3.html).
