@@ -10,7 +10,8 @@
 AddMinGW64CXXPaths(HSOpts.ResourceDir, "4.7.2");
 AddMinGWCPlusPlusIncludePaths("c:/MinGW/lib/gcc", "mingw32", "4.7.2");
 ```
-- To fix a later issue with llvm-config, [do this](/valtron/owl/wiki/Patching-llvm-config.cpp-to-fix-a-bug)
+- If you're building LLVM < 3.3:
+  - to fix a later issue with llvm-config, [do this](/valtron/owl/wiki/Patching-llvm-config.cpp-to-fix-a-bug)
 - Open the windows command line or msys (but not the msys bundled with msysgit, if you have it!) and `cd` into `llvm.src`.
   - I could only get in-source build to work. Trying to do it out-of-source seems to work, except `make install` doesn't copy over the include files
 - Run `sh configure --prefix=C:/LLVM/llvm-{version} --enable-pic --enable-optimized --disable-docs --enable-targets=x86,cpp`
