@@ -11,9 +11,9 @@ AddMinGW64CXXPaths(HSOpts.ResourceDir, "4.7.2");
 AddMinGWCPlusPlusIncludePaths("c:/MinGW/lib/gcc", "mingw32", "4.7.2");
 ```
 - To fix a later issue with llvm-config, [do this](/valtron/owl/wiki/Patching-llvm-config.cpp-to-fix-a-bug)
-- Create folder `llvm.build`
-- Open the windows command line (not msys!) and `cd` into `llvm.build`
-- Run `../llvm.src/configure --prefix=C:/LLVM/llvm-{version} --enable-pic --enable-optimized --disable-docs --enable-targets=x86,cpp`
+- Open the windows command line or msys (but not the msys bundled with msysgit, if you have it!) and `cd` into `llvm.src`.
+  - I could only get in-source build to work. Trying to do it out-of-source seems to work, except `make install` doesn't copy over the include files
+- Run `sh configure --prefix=C:/LLVM/llvm-{version} --enable-pic --enable-optimized --disable-docs --enable-targets=x86,cpp`
   - `--prefix` MUST use forward slashes (otherwise you'll run into escape issues during make)
   - `--disable-docs` because "groff" isn't present in MinGW
   - `--enable-targets` because I only need x86; cpp is useful for seeing C++ API calls that produce a given IR using `llc -O0 -march=cpp file.ir`
