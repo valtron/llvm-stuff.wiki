@@ -1,6 +1,7 @@
 - Install MinGW
 - Add `C:/MinGW/bin`, `C:/MinGW/msys/1.0/bin` to your path
 - Download llvm source into `llvm.src`
+- mkdir `llvm.build`
 - If you also want to build clang/++ there are some changes that need to be made to the code ([see here](http://stackoverflow.com/questions/6525245/getting-clang-to-work-on-windows))
   - Open `llvm-src/tools/clang/lib/Frontend/InitHeaderSearch.cpp`
   - Go to around line 388
@@ -12,8 +13,9 @@ AddMinGWCPlusPlusIncludePaths("c:/MinGW/lib/gcc", "mingw32", "4.7.2");
 ```
 - If you're building LLVM < 3.3:
   - to fix a later issue with llvm-config, [do this](/valtron/owl/wiki/Patching-llvm-config.cpp-to-fix-a-bug)
-- Open the windows command line or msys (but not the msys bundled with msysgit, if you have it!) and `cd` into `llvm.src`.
-  - I could only get in-source build to work. Trying to do it out-of-source seems to work, except `make install` doesn't copy over the include files
+- Open the windows command line or msys (but not the msys bundled with msysgit, if you have it!) and `cd` into:
+  - If building LLVM 3.3, cd into `llvm.src`; I could only get in-source build to work. Trying to do it out-of-source seems to work, except `make install` doesn't copy over the include files
+  - for LLVM 3.4, out-of-source builds work, so cd into `llvm.build`
 - Run `sh configure --prefix=C:/LLVM/llvm-{version} --enable-pic --enable-optimized --disable-docs --enable-targets=x86,cpp`
   - `--prefix` MUST use forward slashes (otherwise you'll run into escape issues during make)
   - `--disable-docs` because "groff" isn't present in MinGW
