@@ -15,3 +15,7 @@ Useful Resources
 ----------------
 
 [Mapping High Level Constructs to LLVM IR](http://llvm.lyngvig.org/Articles/Mapping-High-Level-Constructs-to-LLVM-IR)
+
+[LLVM Demo](http://ellcc.org/demo/index.cgi) - use this easily see what IR gets generated for the given C/++ code,
+and how to generate that IR using the C++ API. There used to be an [official](http://llvm.org/demo) version
+of this, but it's since been disabled.
