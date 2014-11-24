@@ -5,9 +5,9 @@
 Pre-built Packages
 ------------------
 
-Builds LLVM (and lots of other things) for MinGW can be downloaded here:
+LLVM builds (and lots of other things) for MinGW can be downloaded here:
 
-	http://sourceforge.net/projects/msys2/files/REPOS/MINGW/
+	http://sourceforge.net/projects/msys2/files/REPOS/MINGW
 
 The mingw-w64 LLVM worked for me on regular mingw32.
 
