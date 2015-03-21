@@ -27,7 +27,7 @@ ECHOPATH := $(Verb)$(PYTHON) -u -c "import sys;print(' '.join(sys.argv[1:]))"
   - `--disable-docs` because "groff" isn't present in MinGW
   - `--enable-targets` because I only need x86; cpp is useful for seeing C++ API calls that produce a given IR using `llc -O0 -march=cpp file.ir`
 - run `make all`; should have no problems
-- run `make install`; should work; if you get a problem about it not being able to create `Intrinsics.gen`, it's because doing an out-of-source build doesn't work for some reason; do in-source instead
+- open mingw's msys (not msysgit!) and run `make install`; should work; if you get a problem about it not being able to create `Intrinsics.gen`, it's because doing an out-of-source build doesn't work for some reason; do in-source instead
 - LLVM should now be built. Add `C:\LLVM\llvm-{version}\bin` to your path.
 
 At this point, you should be able to compile, link and run the [Kaleidoscope example](http://www.llvm.org/releases/3.1/docs/tutorial/LangImpl3.html).
