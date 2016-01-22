@@ -58,8 +58,8 @@ save
 end
 ```
 * produce libLLVM.a with `ar -M <export.mri`
-* run `dlltool -z libLLVM.def --export-all-symbols libLLVM.a`
-* finally execute `g++ main_empty_dll.o libLLVM.def -shared -olibLLVM.dll -L. -lLLVM -lole32`
+* run `dlltool -z libLLVM.def --export-all-symbols libLLVM.a` and you will get libLLVM.def contains all exported symbols
+* finally execute `g++ main_empty_dll.o libLLVM.def -shared -olibLLVM.dll -L. -lLLVM -lole32` and you'll get libLLVM.dll about 29MB(CMAKE_BUILD_TYPE="Release")
 
 if you don't want going through all that, just run the following script from your msys shell.
 
@@ -100,3 +100,5 @@ rm export.mri
 rm libLLVM.a
 rm libLLVM.def
 ```
+
+sometimes, not all functionality need to be included in the resulted dll, in that case just put yourneed*.a into export.mri
