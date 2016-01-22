@@ -36,7 +36,7 @@ cmake --build . --target install
 if you want to build libLLVM.dll using the above mentioned ways, adding LLVM_BUILD_LLVM_DYLIB:ON will likely failed.
 if it failed, here is the solution:
 
-* cd into `$LLVMINS\lib`
+* after compiling with the above mentioned script, cd into `$LLVMINS\lib`
 * create a main_empty_dll.c
 
 ```C
