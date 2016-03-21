@@ -1,5 +1,5 @@
 - [Set up Windows dev environment with MSYS2](/valtron/llvm-stuff/wiki/Set-up-Windows-dev-environment-with-MSYS2)
-- Build LLVm 3.8 with MSYS2 (TODO)
+- Build LLVM 3.8 with MSYS2 (TODO)
 
 Problems
 -----------------
