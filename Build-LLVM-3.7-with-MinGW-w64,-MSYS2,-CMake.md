@@ -33,16 +33,16 @@ cmake --build . --target install
 
 
 ### Problems with LLVM_BUILD_LLVM_DYLIB
-if you want to build libLLVM.dll using the above mentioned ways, adding LLVM_BUILD_LLVM_DYLIB:ON will likely failed.
-if it failed, here is the solution:
+If you want to build `libLLVM.dll` using the instructions above, adding LLVM_BUILD_LLVM_DYLIB:ON will likely fail.
+If it fails, here is the solution:
 
-* after compiling with the above mentioned script, cd into `$LLVMINS\lib`
-* create a main_empty_dll.c
+* after building LLVM, `cd` into `$LLVMINS\lib`
+* create `main_empty_dll.c`
 
 ```C
 #include <windows.h>
 BOOL APIENTRY DllMain(HANDLE hModule, DWORD  ul_reason_for_call, LPVOID lpReserved) {
-   return TRUE;
+	return TRUE;
 }
 ```
 
@@ -57,40 +57,31 @@ addlib libLLVMAnalysis.a
 save
 end
 ```
-* produce libLLVM.a with `ar -M <export.mri`
-* run `dlltool -z libLLVM.def --export-all-symbols libLLVM.a` and you will get libLLVM.def contains all exported symbols
-* finally execute `g++ main_empty_dll.o libLLVM.def -shared -olibLLVM.dll -L. -lLLVM -lole32` and you'll get libLLVM.dll about 29MB(CMAKE_BUILD_TYPE="Release")
 
-if you don't want going through all that, just run the following script from your msys shell.
+* produce `libLLVM.a` with `ar -M < export.mri`
+* run `dlltool -z libLLVM.def --export-all-symbols libLLVM.a` and you will get `libLLVM.def` with all exported symbols
+* finally execute `g++ main_empty_dll.o libLLVM.def -shared -olibLLVM.dll -L. -lLLVM -lole32` and you'll get `libLLVM.dll` of about 29MB (CMAKE_BUILD_TYPE="Release")
+
+If you don't want to go through all that, just run the following script from your msys shell:
 
 ```sh
-if [ -e "main_empty_dll.c" ]
-then
-  rm main_empty_dll.c
-fi
+cat > main_empty_dll.c <<END
+#include <windows.h>
+BOOL APIENTRY DllMain(HANDLE hModule, DWORD ul_reason_for_call, LPVOID lpReserved) {
+	return TRUE;
+}
+END
 
-echo "#include <windows.h>" >> main_empty_dll.c
-echo "BOOL APIENTRY DllMain(HANDLE hModule, DWORD  ul_reason_for_call, LPVOID lpReserved) {" >> main_empty_dll.c
-echo "  return TRUE;" >> main_empty_dll.c
-echo "}" >> main_empty_dll.c
-
-if [ -e "export.mri" ]
-then
-  rm export.mri
-fi
-
-echo "create libLLVM.a" >> export.mri
-
+echo "create libLLVM.a" > export.mri
 for entry in *.a
 do
-  echo "addlib $entry" >> export.mri
+	echo "addlib $entry" >> export.mri
 done
-
 echo "save" >> export.mri
 echo "end" >> export.mri
 
 gcc -c main_empty_dll.c
-ar -M <export.mri
+ar -M < export.mri
 dlltool -z libLLVM.def --export-all-symbols libLLVM.a
 g++ main_empty_dll.o libLLVM.def -shared -olibLLVM.dll -L. -lLLVM -lole32
 
@@ -101,4 +92,4 @@ rm libLLVM.a
 rm libLLVM.def
 ```
 
-sometimes, not all functionality need to be included in the resulted dll, in that case just put yourneed*.a into export.mri
+If you don't need all functionality to be included in the dll, just put the *.a files you need into `export.mri`.
