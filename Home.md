@@ -1,3 +1,4 @@
+- [Set up Windows dev environment with MSYS2](/valtron/llvm-stuff/wiki/Set-up-Windows-dev-environment-with-MSYS2)
 - [Build LLVM 3.7 with MinGW-w64, MSYS2, CMake](/valtron/llvm-stuff/wiki/Build-LLVM-3.7-with-MinGW-w64,-MSYS2,-CMake)
 - [Build LLVM [3.2, 3.6] with MinGW32 and MSYS](/valtron/llvm-stuff/wiki/Build-LLVM-%5B3.2,-3.6%5D-
 with-MinGW32-and-MSYS)
