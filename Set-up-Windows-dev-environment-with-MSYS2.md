@@ -29,6 +29,12 @@ If you want to use your existing home folder, set a `$HOME` env variable:
 
 (Using `C:\Users\%USERNAME%` didn't work for me.)
 
+Also, SSH insists on using MSYS' `/home`, but you can get around that by [adding this line to `/etc/fstab`](http://superuser.com/questions/809974/msys2-home-folder-show/1016217#1016217):
+
+```
+C:/Users /home ntfs binary,noacl,auto 1 1
+```
+
 # Git
 
 1. Open an msys shell
