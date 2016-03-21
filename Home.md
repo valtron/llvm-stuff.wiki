@@ -3,8 +3,8 @@
 
 Problems
 -----------------
-- (Patching llvm config.cpp to fix a bug)[/valtron/llvm-stuff/wiki/Patching-llvm-config.cpp-to-fix-a-bug]
-- (Problems building with LLVM_BUILD_LLVM_DYLIB)[/valtron/llvm-stuff/wiki/Problems-building-with-LLVM_BUILD_LLVM_DYLIB]
+- [Patching llvm config.cpp to fix a bug](/valtron/llvm-stuff/wiki/Patching-llvm-config.cpp-to-fix-a-bug)
+- [Problems building with LLVM_BUILD_LLVM_DYLIB](/valtron/llvm-stuff/wiki/Problems-building-with-LLVM_BUILD_LLVM_DYLIB)
 
 Old
 -----------------
