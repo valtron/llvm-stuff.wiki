@@ -67,7 +67,7 @@ You can also set env vars in your `.bash_profile`/`.bashrc`.
 
 # Right-click Context Menu Entries
 
-`git-bash` has a special `--cd` option to set the directory on startup, which regular `bash` doesn't have. To get around that, create `$DEV/bash.bat`:
+`git-bash` has a special `--cd` option to set the directory on startup, which regular `bash` doesn't. To get around that, create `$DEV/bash.bat`:
 
 ```bat
 @echo off
@@ -97,4 +97,4 @@ Windows Registry Editor Version 5.00
 @="d:\\dev\\bash.bat \"%1\""
 ```
 
-Note the paths have to be Windows-style, with escaped (double) forward-slashes, and that the "Background" entry's command should _not_ contain `%1`. Feel free to change the "Icon" and "Position" properties. Execute the regedit file and you're done.
+Note the paths have to be Windows-style, with escaped (double) backslashes, and that the "Background" entry's command should _not_ contain `%1`. Feel free to change the "Icon" and "Position" properties. Execute the regedit file and you're done.
