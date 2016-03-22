@@ -64,3 +64,37 @@ Environment variables in windows are under:
 * (right-click start) > System > Advanced System Settings > Advanced > Environment Variables...
 
 You can also set env vars in your `.bash_profile`/`.bashrc`.
+
+# Right-click Context Menu Entries
+
+`git-bash` has a special `--cd` option to set the directory on startup, which regular `bash` doesn't have. To get around that, create `$DEV/bash.bat`:
+
+```bat
+@echo off
+if not "z%1" == "z" cd "%1"
+"$DEV/msys64/usr/bin/bash.exe"
+```
+
+Next, create a regedit file (`*.reg`):
+
+```
+Windows Registry Editor Version 5.00
+
+[HKEY_CURRENT_USER\SOFTWARE\Classes\Directory\Background\shell\bash]
+@="Bash"
+"Icon"="C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe"
+"Position"="Bottom"
+
+[HKEY_CURRENT_USER\SOFTWARE\Classes\Directory\Background\shell\bash\command]
+@="d:\\dev\\bash.bat"
+
+[HKEY_CURRENT_USER\SOFTWARE\Classes\Directory\shell\bash]
+@="Bash"
+"Icon"="C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe"
+"Position"="Bottom"
+
+[HKEY_CURRENT_USER\SOFTWARE\Classes\Directory\shell\bash\command]
+@="d:\\dev\\bash.bat \"%1\""
+```
+
+Note the paths have to be Windows-style, with escaped (double) forward-slashes, and that the "Background" entry's command should _not_ contain `%1`. Feel free to change the "Icon" and "Position" properties. Execute the regedit file and you're done.
