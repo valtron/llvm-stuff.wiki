@@ -27,7 +27,7 @@ The mingw-w64 LLVM worked for me on regular mingw32.
 Useful Resources
 ----------------
 
-[Mapping High Level Constructs to LLVM IR](http://llvm.lyngvig.org/Articles/Mapping-High-Level-Constructs-to-LLVM-IR)
+[Mapping High Level Constructs to LLVM IR](http://llvm.lyngvig.org/Articles/Mapping-High-Level-Constructs-to-LLVM-IR) (site down as of 2016-04-14; use [Wayback Machine version](https://web.archive.org/web/20160314100019/http://llvm.lyngvig.org/Articles/Mapping-High-Level-Constructs-to-LLVM-IR))
 
 [LLVM Demo](http://ellcc.org/demo/index.cgi) - use this easily see what IR gets generated for the given C/++ code,
 and how to generate that IR using the C++ API. There used to be an [official](http://llvm.org/demo) version
