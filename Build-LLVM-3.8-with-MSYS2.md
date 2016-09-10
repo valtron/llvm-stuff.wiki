@@ -9,7 +9,7 @@ It's easier to install LLVM with `pacman` rather than building it yourself: `pac
 2. Download LLVM source and uncompress to folder `$LLVMSRC`
 3. Create folder `$LLVMBUILD` and create `build.sh` containing:
     ```sh
-    PATH="/c/Windows/system32:/mingw64/bin"
+    PATH="/c/Windows/system32:/d/dev/msys64/mingw64/bin"
     
     LLVMSRC="/d/dev/llvm-3.8.0.src"
     LLVMINS="/d/dev/llvm/llvm-3.8"
