@@ -43,6 +43,6 @@ cnmem = 0.7
 fastmath = True
 
 [blas]
-# Not sure if this does anything.
+# Only used for device = cpu
 ldflags = -Ld:/dev/openblas -lopenblas
 ```
