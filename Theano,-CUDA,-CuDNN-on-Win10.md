@@ -39,7 +39,7 @@ cxxflags = -D_hypot=hypot
 
 [dnn]
 include_path = d:/dev/cuda/v8.0/include
-library_path = d:/dev/cuda/v8.0/lib
+library_path = d:/dev/cuda/v8.0/lib/x64
 conv.algo_bwd_filter = deterministic
 conv.algo_bwd_data = deterministic
 
