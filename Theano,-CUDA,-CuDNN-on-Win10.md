@@ -16,6 +16,9 @@ Works with a standard Python install (haven't tried Anaconda, or msys'). If you 
         cxxflags = -D_hypot=hypot
 10. To use the new gpuarray backend, I had to add:
 
+        [gpu]
+        # Append these flags
+        cxxflags = -Id:/dev/libgpuarray/include -Ld:/dev/libgpuarray/lib
         [dnn]
         include_path = d:/dev/cuda/v8.0/include
         library_path = d:/dev/cuda/v8.0/lib
@@ -25,17 +28,12 @@ Here is the whole of my `.theanorc`:
 
 ```
 [global]
-device = gpu
+device = cuda
 optimizer_including = cudnn
-
-[gpu]
-floatX = float16
-
-[cpu]
 floatX = float32
 
 [gcc]
-cxxflags = -D_hypot=hypot
+cxxflags = -D_hypot=hypot -Id:/dev/libgpuarray/include -Ld:/dev/libgpuarray/lib
 
 [dnn]
 include_path = d:/dev/cuda/v8.0/include
