@@ -5,13 +5,10 @@
 - [Theano, CUDA, CuDNN on Win10](/valtron/llvm-stuff/wiki/Theano,-CUDA,-CuDNN-on-Win10)
 - [libgpuarray on Win10](/valtron/llvm-stuff/wiki/libgpuarray-on-Win10)
 
-Problems
+Old
 -----------------
 - [Patching llvm config.cpp to fix a bug](/valtron/llvm-stuff/wiki/Patching-llvm-config.cpp-to-fix-a-bug)
 - [Problems building with LLVM_BUILD_LLVM_DYLIB](/valtron/llvm-stuff/wiki/Problems-building-with-LLVM_BUILD_LLVM_DYLIB)
-
-Old
------------------
 - [Build LLVM 3.7 with MinGW-w64, MSYS2, CMake](/valtron/llvm-stuff/wiki/Build-LLVM-3.7-with-MinGW-w64,-MSYS2,-CMake)
 - [Build LLVM [3.2, 3.6] with MinGW32 and MSYS](/valtron/llvm-stuff/wiki/Build-LLVM-%5B3.2,-3.6%5D-with-MinGW32-and-MSYS)
 - [Build LLVM with VS](/valtron/llvm-stuff/wiki/Build-LLVM-with-VS)
