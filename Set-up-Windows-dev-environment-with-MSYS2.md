@@ -47,7 +47,7 @@ C:/Users /home ntfs binary,noacl,auto 1 1
 
 # MSYS shell
 
-`$DEV/msys64/*_shell.bat` open up `$DEV/msys64/usr/bin/mintty.exe`, which has problems
+`$DEV/msys64/*_shell.bat` opens `$DEV/msys64/usr/bin/mintty.exe`, which has problems
 with the Python installed by the official Python installers. If you prefer, you can use
 `$DEV/msys64/usr/bin/bash.exe` by making a shortcut to it (on your desktop, for example).
 
