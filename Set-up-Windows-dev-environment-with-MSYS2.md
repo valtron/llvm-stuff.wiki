@@ -64,6 +64,20 @@ Environment variables in windows are under:
 * (right-click start) > System > Advanced System Settings > Advanced > Environment Variables...
 
 You can also set env vars in your `.bash_profile`/`.bashrc`.
+# Dealing with PEP8-ers
+
+Create `tabspace` filter:
+
+```
+git config --global filter.tabspace.smudge '/usr/bin/unexpand --tabs=4 --first-only'
+git config --global filter.tabspace.clean '/usr/bin/expand --tabs=4 --initial'
+```
+
+Then in the repo's `.git/info/attributes`, add:
+
+```
+*.py  filter=tabspace
+```
 
 # Right-click Context Menu Entries
 
