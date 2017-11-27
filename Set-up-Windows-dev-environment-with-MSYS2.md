@@ -79,6 +79,12 @@ Then in the repo's `.git/info/attributes`, add:
 *.py  filter=tabspace
 ```
 
+Then, in your repo:
+
+```
+git checkout HEAD -- **
+```
+
 # Right-click Context Menu Entries
 
 `git-bash` has a special `--cd` option to set the directory on startup, which regular `bash` doesn't. To get around that, create `$DEV/bash.bat`:
