@@ -64,7 +64,10 @@ Environment variables in windows are under:
 * (right-click start) > System > Advanced System Settings > Advanced > Environment Variables...
 
 You can also set env vars in your `.bash_profile`/`.bashrc`.
-# Dealing with PEP8-ers
+
+# Python
+
+## Dealing with PEP8-ers
 
 Create `tabspace` filter:
 
@@ -84,6 +87,45 @@ Then, in your repo:
 ```
 git checkout HEAD -- **
 ```
+
+## Virtualenv
+
+To use virtualenvs without the `activate/deactivate` nonsense, in your `.bashrc` add:
+
+```
+PYROOT=/path/to/your/python/install
+
+function py {
+	if [ -d "venv" ]; then
+		local PRE=venv/Scripts
+	elif [ -d "../venv" ]; then
+		local PRE=../venv/Scripts
+	else
+		local PRE=$PYROOT
+	fi
+	$PRE/python "$@"
+}
+
+function pyp {
+	py -m pip "$@"
+}
+```
+
+and use `py` instead of `python` (and `pyp` instead of `pip`) from now on. To help enforce this, you should also add:
+
+```
+function pip {
+	echo "Don't use \`pip\`. Use \`pyp\` or \`py -m pip\`."
+}
+
+function python {
+	echo "Don't use \`python\`. Use \`py\`."
+}
+```
+
+Now, when you run `py` or `pyp`, it first tries to use `python` inside the current directory, then the parent directory, and finally the global one.
+
+For executables installed by python packages (e.g. `django-admin ...`), figure out the equivalent `py -m <module name> ...` for doing the same thing.
 
 # Right-click Context Menu Entries
 
