@@ -5,9 +5,9 @@
 1. Download from `http://msys2.github.io`
 2. Install into `$DEV/msys64`
 3. Run `$DEV/msys2_shell.bat`
-4. Run `update-core`
+4. Run `pacman -Syuu`
 5. Close the shell; reopen it
-6. Run `pacman -Su`
+6. Run `pacman -Syu`
 
 # Pacman
 
