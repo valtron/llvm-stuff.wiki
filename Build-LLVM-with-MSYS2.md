@@ -1,6 +1,8 @@
+**It's easier to install LLVM with `pacman` rather than building it yourself: `pacman -S mingw64/mingw-w64-x86_64-llvm`.**
+
 _This assumes you have [set up MSYS2](/valtron/llvm-stuff/wiki/Set-up-Windows-dev-environment-with-MSYS2)._
 
-It's easier to install LLVM with `pacman` rather than building it yourself: `pacman -S mingw64/mingw-w64-x86_64-llvm`. But if you do want to build it, here's how:
+To build LLVM:
 
 1. Using `pacman`, install:
     * `mingw64/mingw-w64-x86_64-make`
