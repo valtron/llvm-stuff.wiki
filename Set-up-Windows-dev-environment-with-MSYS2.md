@@ -25,9 +25,7 @@ like gcc, flex, bison, git. The commands are pretty cryptic, so use the
 By default, msys will use `$DEV/msys64/home` as your home folder.
 If you want to use your existing home folder, set a `$HOME` env variable:
 
-* Under "Environment Variables > User variables", add `HOME` -> (path to your home folder)
-
-(Using `C:\Users\%USERNAME%` didn't work for me.)
+* Under "Environment Variables > User variables", add `HOME` -> `%USERPROFILE%`
 
 Also, SSH insists on using MSYS' `/home`, but you can get around that by [adding this line to `/etc/fstab`](http://superuser.com/questions/809974/msys2-home-folder-show/1016217#1016217):
 
