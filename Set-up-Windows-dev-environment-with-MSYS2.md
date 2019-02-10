@@ -4,10 +4,9 @@
 
 1. Download from `http://msys2.github.io`
 2. Install into `$DEV/msys64`
-3. Run `$DEV/msys2_shell.bat`
+3. Run `$DEV/msys2_shell.cmd`
 4. Run `pacman -Syuu`
-5. Close the shell; reopen it
-6. Run `pacman -Syu`
+5. Close the shell; reopen it, and run `pacman -Syuu` again, just in case :p
 
 # Pacman
 
@@ -27,6 +26,8 @@ If you want to use your existing home folder, set a `$HOME` env variable:
 
 * Under "Environment Variables > User variables", add `HOME` -> `%USERPROFILE%`
 
+Then edit `$DEV/msys64/etc/nsswitch.conf` to set `db_home: /%H`.
+
 Also, SSH insists on using MSYS' `/home`, but you can get around that by [adding this line to `/etc/fstab`](http://superuser.com/questions/809974/msys2-home-folder-show/1016217#1016217):
 
 ```
@@ -40,12 +41,30 @@ C:/Users /home ntfs binary,noacl,auto 1 1
 3. If you want to use `git gui`/`gitk`,
     1. Run `pacman -S mingw-w64-x86_64-tk`
     2. Add `$DEV/msys64/mingw64/bin` to `$PATH`
-    3. `gitk` should work now, but you might get [this problem with `git gui`](https://sourceforge.net/p/msys2/discussion/general/thread/1bf2e8a6/)
-    4. To fix, add env var `GIT_GUI_LIB_DIR` -> `$DEV/msys64/usr/share/git-gui/lib`
+
+## Problems with `git gui`
+
+You might get [this problem with `git gui`](https://sourceforge.net/p/msys2/discussion/general/thread/1bf2e8a6/); to fix, add env var `GIT_GUI_LIB_DIR` -> `$DEV/msys64/usr/share/git-gui/lib`.
+
+If you get the `Error: fatal: invalid path /home/...`, you need to patch `$DEV/msys64/usr/lib/git-core/git-gui`:
+1. Find this section (around line 2174):
+    ```
+    if {!$is_submodule} {
+        if {![is_bare]} {
+            cd $_gitworktree
+    ```
+   and replace `cd $_gitworktree` with `cd [exec cygpath --windows $_gitworktree]`
+2. Find this section (around line 1328):
+    ```
+    set env(GIT_DIR) $_gitdir
+    set env(GIT_WORK_TREE) $_gitworktree
+    ```
+   and, before those two lines, add `set _gitworktree [exec cygpath --unix $_gitworktree]`
+3. (**You'll need to apply these changes every time you update Git.**)
 
 # MSYS shell
 
-`$DEV/msys64/*_shell.bat` opens `$DEV/msys64/usr/bin/mintty.exe`, which has problems
+`$DEV/msys64/*_shell.cmd` opens `$DEV/msys64/usr/bin/mintty.exe`, which has problems
 with the Python installed by the official Python installers. If you prefer, you can use
 `$DEV/msys64/usr/bin/bash.exe` by making a shortcut to it (on your desktop, for example).
 
