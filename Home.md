@@ -4,6 +4,7 @@
 - [Building Python 3.4+ extension modules with MinGW](/valtron/llvm-stuff/wiki/Building-Python-3.4--extension-modules-with-MinGW)
 - [Theano, CUDA, CuDNN on Win10](/valtron/llvm-stuff/wiki/Theano,-CUDA,-CuDNN-on-Win10)
 - [libgpuarray on Win10](/valtron/llvm-stuff/wiki/libgpuarray-on-Win10)
+- [neuralcoref on Win10](/valtron/llvm-stuff/wiki/Neuralcoref-on-Windows)
 
 Old
 -----------------
