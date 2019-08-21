@@ -99,10 +99,11 @@ Then in the repo's `.git/info/attributes`, add:
 *.py  filter=tabspace
 ```
 
-Then, in your repo:
+Then, in your (clean; if not, `stash`) repo do:
 
 ```
-git checkout HEAD -- **
+rm .git/index
+git checkout HEAD -- "$(git rev-parse --show-toplevel)"
 ```
 
 ## Virtualenv
