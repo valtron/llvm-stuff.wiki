@@ -114,10 +114,8 @@ To use virtualenvs without the `activate/deactivate` nonsense, in your `.bashrc`
 PYROOT=/path/to/your/python/install
 
 function py {
-	if [ -d "venv" ]; then
-		local PRE=venv/Scripts
-	elif [ -d "../venv" ]; then
-		local PRE=../venv/Scripts
+	if [ -d ".venv" ]; then
+		local PRE=.venv/Scripts
 	else
 		local PRE=$PYROOT
 	fi
