@@ -139,7 +139,7 @@ function python {
 }
 ```
 
-Now, when you run `py` or `pyp`, it first tries to use `python` inside the current directory, then the parent directory, and finally the global one.
+Now, when you run `py` or `pyp`, it first tries to use `python` inside the `.venv` of the current directory, otherwise the system-wide one.
 
 For executables installed by python packages (e.g. `django-admin ...`), figure out the equivalent `py -m <module name> ...` for doing the same thing.
 
