@@ -173,7 +173,7 @@ Windows Registry Editor Version 5.00
 "Position"="Bottom"
 
 [HKEY_CURRENT_USER\SOFTWARE\Classes\Directory\shell\bash\command]
-@="$DEV\\msys64\\usr\\bin\\bash.exe d:\\dev\\bash.sh \"%1\""
+@="$DEV\\msys64\\usr\\bin\\bash.exe $DEV\\bash.sh \"%1\""
 ```
 
 Note the paths have to be Windows-style, with escaped (double) backslashes, and that the "Background" entry's command should _not_ contain `%1`. Feel free to change the "Icon" and "Position" properties. Execute the regedit file and you're done.
