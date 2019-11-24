@@ -111,7 +111,7 @@ git checkout HEAD -- "$(git rev-parse --show-toplevel)"
 To use virtualenvs without the `activate/deactivate` nonsense, in your `.bashrc` add:
 
 ```
-PYROOT=/path/to/your/python/install
+PYROOT="path to your python install"
 
 function py {
 	if [ -d ".venv" ]; then
@@ -145,12 +145,13 @@ For executables installed by python packages (e.g. `django-admin ...`), figure o
 
 # Right-click Context Menu Entries
 
-`git-bash` has a special `--cd` option to set the directory on startup, which regular `bash` doesn't. To get around that, create `$DEV/bash.bat`:
+`git-bash` has a special `--cd` option to set the directory on startup, which regular `bash` doesn't. To get around that, create `$DEV/bash.sh`:
 
-```bat
-@echo off
-if not "z%1" == "z" cd "%1"
-"$DEV/msys64/usr/bin/bash.exe"
+```bash
+if [ "z$1" != "z" ]; then
+	cd $1
+fi
+bash
 ```
 
 Next, create a regedit file (`*.reg`):
@@ -164,7 +165,7 @@ Windows Registry Editor Version 5.00
 "Position"="Bottom"
 
 [HKEY_CURRENT_USER\SOFTWARE\Classes\Directory\Background\shell\bash\command]
-@="d:\\dev\\bash.bat"
+@="$DEV\\msys64\\usr\\bin\\bash.exe"
 
 [HKEY_CURRENT_USER\SOFTWARE\Classes\Directory\shell\bash]
 @="Bash"
@@ -172,7 +173,7 @@ Windows Registry Editor Version 5.00
 "Position"="Bottom"
 
 [HKEY_CURRENT_USER\SOFTWARE\Classes\Directory\shell\bash\command]
-@="d:\\dev\\bash.bat \"%1\""
+@="$DEV\\msys64\\usr\\bin\\bash.exe d:\\dev\\bash.sh \"%1\""
 ```
 
 Note the paths have to be Windows-style, with escaped (double) backslashes, and that the "Background" entry's command should _not_ contain `%1`. Feel free to change the "Icon" and "Position" properties. Execute the regedit file and you're done.
