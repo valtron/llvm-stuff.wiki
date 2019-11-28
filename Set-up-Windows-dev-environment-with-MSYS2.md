@@ -74,6 +74,20 @@ To customize:
 2. Change "Shortcut > Start in:" to be the directory you want it to open to, e.g. `%HOME%/Desktop`
 2. Fiddle with settings in Options, Font, Layout, and Colors
 
+## Custom shell prompt
+
+Put this in `~/.bashrc` for a custom prompt:
+
+```
+parse_git_branch() {
+	git branch 2> /dev/null | sed -e '/^[^*]/d' -e 's/* \(.*\)/ (\1)/'
+}
+PROMPT_USER="\[\033[32m\]\u@\h\[\033[00m\]"
+PROMPT_DIR="\[\033[33m\]\w\[\033[00m\]"
+PROMPT_BRANCH="\[\033[35m\]\$(parse_git_branch)\[\033[00m\]"
+export PS1="$PROMPT_USER $PROMPT_DIR$PROMPT_BRANCH"$'\n$ '
+```
+
 # Environment Variables
 
 Environment variables in windows are under:
@@ -83,6 +97,14 @@ Environment variables in windows are under:
 You can also set env vars in your `.bash_profile`/`.bashrc`.
 
 # Python
+
+## `PYTHONPATH`
+
+In `~/.bashrc`, add:
+
+```
+export PYTHONPATH="."
+```
 
 ## Dealing with PEP8-ers
 
@@ -115,6 +137,8 @@ PYROOT="path to your python install"
 
 function py {
 	if [ -d ".venv" ]; then
+		# On *nix, make this `.venv/bin`. `virtualenv` uses different
+		# directories on different OSes to keep you on your toes.
 		local PRE=.venv/Scripts
 	else
 		local PRE=$PYROOT
