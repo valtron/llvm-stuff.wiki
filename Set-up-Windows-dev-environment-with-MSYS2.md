@@ -46,22 +46,6 @@ C:/Users /home ntfs binary,noacl,auto 1 1
 
 You might get [this problem with `git gui`](https://sourceforge.net/p/msys2/discussion/general/thread/1bf2e8a6/); to fix, add env var `GIT_GUI_LIB_DIR` -> `$DEV/msys64/usr/share/git-gui/lib`.
 
-If you get the `Error: fatal: invalid path /home/...`, you need to patch `$DEV/msys64/usr/lib/git-core/git-gui`:
-1. Find this section (around line 2174):
-    ```
-    if {!$is_submodule} {
-        if {![is_bare]} {
-            cd $_gitworktree
-    ```
-   and replace `cd $_gitworktree` with `cd [exec cygpath --windows $_gitworktree]`
-2. Find this section (around line 1328):
-    ```
-    set env(GIT_DIR) $_gitdir
-    set env(GIT_WORK_TREE) $_gitworktree
-    ```
-   and, before those two lines, add `set _gitworktree [exec cygpath --unix $_gitworktree]`
-3. (**You'll need to apply these changes every time you update Git.**)
-
 # MSYS shell
 
 `$DEV/msys64/*_shell.cmd` opens `$DEV/msys64/usr/bin/mintty.exe`, which has problems
@@ -72,7 +56,8 @@ To customize:
 
 1. (right-click shortcut) > Properties
 2. Change "Shortcut > Start in:" to be the directory you want it to open to, e.g. `%HOME%/Desktop`
-2. Fiddle with settings in Options, Font, Layout, and Colors
+3. Fiddle with settings in Options, Font, Layout, and Colors.
+    - The default Windows console colours are ugly in some combinations (dark blue on black, for example). You can change the default colours easily through the [registry](#console-colours). Note that you have to change the values in the registry _before_ creating the shortcut.
 
 ## Custom shell prompt
 
@@ -201,3 +186,31 @@ Windows Registry Editor Version 5.00
 ```
 
 Note the paths have to be Windows-style, with escaped (double) backslashes, and that the "Background" entry's command should _not_ contain `%1`. Feel free to change the "Icon" and "Position" properties. Execute the regedit file and you're done.
+
+## Console Colours
+
+Save and run this as a `*.reg` file if you want nicer console colours.
+
+**Note, this doesn't affect Bash/cmd shortcuts that already exist, so you'll need to do this first.**
+
+```
+Windows Registry Editor Version 5.00
+
+[HKEY_CURRENT_USER\Console]
+"ColorTable00"=dword:000c0c0c
+"ColorTable01"=dword:00da3700
+"ColorTable02"=dword:000ea113
+"ColorTable03"=dword:00dd963a
+"ColorTable04"=dword:001f0fc5
+"ColorTable05"=dword:00981788
+"ColorTable06"=dword:00009cc1
+"ColorTable07"=dword:00cccccc
+"ColorTable08"=dword:00767676
+"ColorTable09"=dword:00ff783b
+"ColorTable10"=dword:000cc616
+"ColorTable11"=dword:00d6d661
+"ColorTable12"=dword:005648e7
+"ColorTable13"=dword:009e00b4
+"ColorTable14"=dword:00a5f1f9
+"ColorTable15"=dword:00f2f2f2
+```
