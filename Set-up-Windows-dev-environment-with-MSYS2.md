@@ -34,6 +34,29 @@ Also, SSH insists on using MSYS' `/home`, but you can get around that by [adding
 C:/Users /home ntfs binary,noacl,auto 1 1
 ```
 
+# SSH
+
+To protect yourself from [things like this](https://blog.filippo.io/ssh-whoami-filippo-io), you should use a different SSH key for every service, and stop SSH from trying every possible authentication method when connecting to a host.
+
+`~/.ssh/config` should look like this:
+
+```
+# For every service, create a new keypair:
+# $ ssh-keygen -f ~/.ssh/id/service-name -t rsa -b 4096
+# And add one of these blocks:
+Host service-name # alias; to connect, do `ssh service-name`
+	User your_username
+	# If you make service-name the URL, you can omit this
+	HostName service.url.com
+	PubkeyAuthentication yes
+	IdentityFile ~/.ssh/id/service-name
+
+# This stops SSH trying to authenticate to unknown hosts using every key it knows about
+Host *
+	PubkeyAuthentication no
+	IdentitiesOnly yes
+```
+
 # Git
 
 1. Open an msys shell
