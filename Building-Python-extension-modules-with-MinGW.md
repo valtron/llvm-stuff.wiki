@@ -18,3 +18,7 @@ Here, `$PY` is the path of your Python 3.4+ installation from http://python.org.
     ```
 
 Extension modules *should* build now.
+
+## Credits
+
+- Thanks to [@alkalinin](https://github.com/alkalinin) for the info that MSVC 14 doesn't need a runtime library, and about the `--compiler` flag to setuptools
