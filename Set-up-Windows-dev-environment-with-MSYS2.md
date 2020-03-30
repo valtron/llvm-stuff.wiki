@@ -2,7 +2,7 @@
 
 **Note:** `$VARS` refer to strings you should substitute yourself. E.g. `$DEV` -> `D:/dev`
 
-1. Download from `http://msys2.github.io`
+1. Download from [`https://msys2.org`](https://msys2.org)
 2. Install into `$DEV/msys64`
 3. Run `$DEV/msys2_shell.cmd`
 4. Run `pacman -Syuu`
