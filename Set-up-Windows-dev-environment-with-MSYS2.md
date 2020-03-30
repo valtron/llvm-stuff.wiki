@@ -3,7 +3,7 @@
 **Note:** `$VARS` refer to strings you should substitute yourself. E.g. `$DEV` -> `D:/dev`
 
 1. Download from [`https://msys2.org`](https://msys2.org)
-2. Install into `$DEV/msys64`
+2. Install into `$DEV/msys2`
 3. Run `$DEV/msys2_shell.cmd`
 4. Run `pacman -Syuu`
 5. Close the shell; reopen it, and run `pacman -Syuu` again, just in case :p
@@ -17,16 +17,16 @@ like gcc, flex, bison, git. The commands are pretty cryptic, so use the
 # Set up `$PATH`
 
 * Open "Environment Variables > System Variables > Path"
-* At the end, add `$DEV/msys64/usr/bin`
+* At the end, add `$DEV/msys2/usr/bin`
 
 # Set up `$HOME`
 
-By default, msys will use `$DEV/msys64/home` as your home folder.
+By default, msys will use `$DEV/msys2/home` as your home folder.
 If you want to use your existing home folder, set a `$HOME` env variable:
 
 * Under "Environment Variables > User variables", add `HOME` -> `%USERPROFILE%`
 
-Then edit `$DEV/msys64/etc/nsswitch.conf` to set `db_home: /%H`.
+Then edit `$DEV/msys2/etc/nsswitch.conf` to set `db_home: /%H`.
 
 Also, SSH insists on using MSYS' `/home`, but you can get around that by [adding this line to `/etc/fstab`](http://superuser.com/questions/809974/msys2-home-folder-show/1016217#1016217):
 
@@ -63,17 +63,17 @@ Host *
 2. Run `pacman -S git`
 3. If you want to use `git gui`/`gitk`,
     1. Run `pacman -S mingw-w64-x86_64-tk`
-    2. Add `$DEV/msys64/mingw64/bin` to `$PATH`
+    2. Add `$DEV/msys2/mingw64/bin` to `$PATH`
 
 ## Problems with `git gui`
 
-You might get [this problem with `git gui`](https://sourceforge.net/p/msys2/discussion/general/thread/1bf2e8a6/); to fix, add env var `GIT_GUI_LIB_DIR` -> `$DEV/msys64/usr/share/git-gui/lib`.
+You might get [this problem with `git gui`](https://sourceforge.net/p/msys2/discussion/general/thread/1bf2e8a6/); to fix, add env var `GIT_GUI_LIB_DIR` -> `$DEV/msys2/usr/share/git-gui/lib`.
 
 # MSYS shell
 
-`$DEV/msys64/*_shell.cmd` opens `$DEV/msys64/usr/bin/mintty.exe`, which has problems
+`$DEV/msys2/*_shell.cmd` opens `$DEV/msys2/usr/bin/mintty.exe`, which has problems
 with the Python installed by the official Python installers. If you prefer, you can use
-`$DEV/msys64/usr/bin/bash.exe` by making a shortcut to it (on your desktop, for example).
+`$DEV/msys2/usr/bin/bash.exe` by making a shortcut to it (on your desktop, for example).
 
 To customize:
 
@@ -197,7 +197,7 @@ Windows Registry Editor Version 5.00
 "Position"="Bottom"
 
 [HKEY_CURRENT_USER\SOFTWARE\Classes\Directory\Background\shell\bash\command]
-@="$DEV\\msys64\\usr\\bin\\bash.exe"
+@="$DEV\\msys2\\usr\\bin\\bash.exe"
 
 [HKEY_CURRENT_USER\SOFTWARE\Classes\Directory\shell\bash]
 @="Bash"
@@ -205,7 +205,7 @@ Windows Registry Editor Version 5.00
 "Position"="Bottom"
 
 [HKEY_CURRENT_USER\SOFTWARE\Classes\Directory\shell\bash\command]
-@="$DEV\\msys64\\usr\\bin\\bash.exe $DEV\\bash_cd.sh \"%1\""
+@="$DEV\\msys2\\usr\\bin\\bash.exe $DEV\\bash_cd.sh \"%1\""
 ```
 
 Note the paths have to be Windows-style, with escaped (double) backslashes, and that the "Background" entry's command should _not_ contain `%1`. Feel free to change the "Icon" and "Position" properties. Execute the regedit file and you're done.
