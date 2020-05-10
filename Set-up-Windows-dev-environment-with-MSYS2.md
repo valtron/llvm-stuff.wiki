@@ -69,6 +69,14 @@ Host *
 
 You might get [this problem with `git gui`](https://sourceforge.net/p/msys2/discussion/general/thread/1bf2e8a6/); to fix, add env var `GIT_GUI_LIB_DIR` -> `$DEV/msys2/usr/share/git-gui/lib`.
 
+## Git Autocomplete
+
+Add this to the bottom of `~/.bashrc`:
+
+```
+source /usr/share/git/completion/git-completion.bash
+```
+
 # MSYS shell
 
 `$DEV/msys2/*_shell.cmd` opens `$DEV/msys2/usr/bin/mintty.exe`, which has problems
