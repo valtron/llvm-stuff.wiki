@@ -65,6 +65,12 @@ Host *
     1. Run `pacman -S mingw-w64-x86_64-tk`
     2. Add `$DEV/msys2/mingw64/bin` to `$PATH`
 
+## Pull should rebase by default
+
+```
+git config --global --add pull.rebase true
+```
+
 ## Problems with `git gui`
 
 You might get [this problem with `git gui`](https://sourceforge.net/p/msys2/discussion/general/thread/1bf2e8a6/); to fix, add env var `GIT_GUI_LIB_DIR` -> `$DEV/msys2/usr/share/git-gui/lib`.
