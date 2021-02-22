@@ -130,17 +130,17 @@ export PYTHONPATH="."
 
 ## Dealing with PEP8-ers
 
-Create `tabspace` filter:
+Create a filter named `tabspace4`:
 
 ```
-git config --global filter.tabspace.smudge '/usr/bin/unexpand --tabs=4 --first-only'
-git config --global filter.tabspace.clean '/usr/bin/expand --tabs=4 --initial'
+git config --global filter.tabspace4.smudge '/usr/bin/unexpand --tabs=4 --first-only'
+git config --global filter.tabspace4.clean '/usr/bin/expand --tabs=4 --initial'
 ```
 
 Then in the repo's `.git/info/attributes`, add:
 
 ```
-*.py  filter=tabspace
+*.py  filter=tabspace4
 ```
 
 Then, in your (clean; if not, `stash`) repo do:
@@ -167,17 +167,13 @@ function py {
 	fi
 	$PRE/python "$@"
 }
-
-function pyp {
-	py -m pip "$@"
-}
 ```
 
-and use `py` instead of `python` (and `pyp` instead of `pip`) from now on. To help enforce this, you should also add:
+and use `py` instead of `python` (and `py -m pip` instead of `pip`) from now on. To help enforce this, you should also add:
 
 ```
 function pip {
-	echo "Don't use \`pip\`. Use \`pyp\` or \`py -m pip\`."
+	echo "Don't use \`pip\`. Use \`py -m pip\`."
 }
 
 function python {
@@ -185,7 +181,7 @@ function python {
 }
 ```
 
-Now, when you run `py` or `pyp`, it first tries to use `python` inside the `.venv` of the current directory, otherwise the system-wide one.
+Now, when you run `py`, it first tries to use `python` inside the `.venv` of the current directory, otherwise the system-wide one.
 
 For executables installed by python packages (e.g. `django-admin ...`), figure out the equivalent `py -m <module name> ...` for doing the same thing.
 
