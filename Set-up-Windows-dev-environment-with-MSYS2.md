@@ -148,12 +148,16 @@ To use virtualenvs without the `activate/deactivate` nonsense, in your `.bashrc`
 
 ```
 PYROOT="path to your python install"
+VENV=.venv
+case "$OSTYPE" in
+	# `virtualenv` uses different directories on different OSes to keep you on your toes.
+	msys | cygwin) VENV_BIN=$VENV/Scripts ;;
+	*)             VENV_BIN=$VENV/bin     ;;
+esac
 
 function py {
-	if [ -d ".venv" ]; then
-		# On *nix, make this `.venv/bin`. `virtualenv` uses different
-		# directories on different OSes to keep you on your toes.
-		local PRE=.venv/Scripts
+	if [ -d "$VENV" ]; then
+		local PRE=$VENV_BIN
 	else
 		local PRE=$PYROOT
 	fi
