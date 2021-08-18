@@ -101,7 +101,7 @@ To customize:
 Put this in `~/.bashrc` for a custom prompt:
 
 ```
-parse_git_branch() {
+function parse_git_branch() {
 	git branch 2> /dev/null | sed -e '/^[^*]/d' -e 's/* \(.*\)/ (\1)/'
 }
 PROMPT_USER="\[\033[32m\]\u@\h\[\033[00m\]"
@@ -119,14 +119,6 @@ Environment variables in windows are under:
 You can also set env vars in your `.bash_profile`/`.bashrc`.
 
 # Python
-
-## `PYTHONPATH`
-
-In `~/.bashrc`, add:
-
-```
-export PYTHONPATH="."
-```
 
 ## Dealing with PEP8-ers
 
@@ -165,7 +157,7 @@ function py {
 	else
 		local PRE=$PYROOT
 	fi
-	$PRE/python "$@"
+	PYTHONPATH="." $PRE/python "$@"
 }
 ```
 
@@ -184,6 +176,13 @@ function python {
 Now, when you run `py`, it first tries to use `python` inside the `.venv` of the current directory, otherwise the system-wide one.
 
 For executables installed by python packages (e.g. `django-admin ...`), figure out the equivalent `py -m <module name> ...` for doing the same thing.
+
+If you want to keep using the `python` executable directly, you should also add `.` to `PYTHONPATH` globally:
+
+```
+export PYTHONPATH="."
+```
+
 
 # Right-click Context Menu Entries
 
