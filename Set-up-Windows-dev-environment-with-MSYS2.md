@@ -42,7 +42,7 @@ To protect yourself from [things like this](https://blog.filippo.io/ssh-whoami-f
 
 ```
 # For every service, create a new keypair:
-# $ ssh-keygen -f ~/.ssh/id/service-name -t rsa -b 4096
+# $ ssh-keygen -f ~/.ssh/id/service-name -t ed25519
 # And add one of these blocks:
 Host service-name # alias; to connect, do `ssh service-name`
 	User your_username
