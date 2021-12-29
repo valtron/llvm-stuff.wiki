@@ -1,6 +1,6 @@
 Here, `$PY` is the path of your Python 3.4+ installation from http://python.org.
 
-1. Setuptools assumes you have MSVC if you use Windows. To change the default compiler it uses, in `$PY/Lib/distutils`, create `distutils.cfg`:
+1. Setuptools assumes you have MSVC if you use Windows. To change the compiler it uses, create `$HOME/pydistutils.cfg`:
 
     ```
     [build]
