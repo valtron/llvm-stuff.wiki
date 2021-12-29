@@ -187,6 +187,16 @@ If you want to keep using the `python` executable directly, you should also add 
 export PYTHONPATH="."
 ```
 
+## Building extension modules.
+
+Setuptools assumes you have MSVC if you use Windows. To change the compiler it uses, create `$HOME/pydistutils.cfg`:
+```
+[build]
+compiler=mingw32
+```
+
+More details [here](/valtron/llvm-stuff/wiki/Building-Python-extension-modules-with-MinGW).
+
 
 # Right-click Context Menu Entries
 
