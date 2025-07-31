@@ -65,10 +65,19 @@ Host *
     1. Run `pacman -S mingw-w64-x86_64-tk`
     2. Add `$DEV/msys2/mingw64/bin` to `$PATH`
 
-## Pull should rebase by default
+## Better Git defaults
 
+Pull should rebase by default:
 ```
 git config --global --add pull.rebase true
+```
+`push --force` should fail if remote is different than expected:
+```
+git config --global --add push.forceWithLease true
+```
+Probably redundant because of `pull.rebase`, but make extra sure you it doesn't automatically create merges:
+```
+git config --global --add pull.ff only
 ```
 
 ## Problems with `git gui`
