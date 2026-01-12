@@ -113,10 +113,20 @@ Put this in `~/.bashrc` for a custom prompt:
 function parse_git_branch() {
 	git branch 2> /dev/null | sed -e '/^[^*]/d' -e 's/* \(.*\)/ (\1)/'
 }
-PROMPT_USER="\[\033[32m\]\u@\h\[\033[00m\]"
-PROMPT_DIR="\[\033[33m\]\w\[\033[00m\]"
-PROMPT_BRANCH="\[\033[35m\]\$(parse_git_branch)\[\033[00m\]"
-export PS1="$PROMPT_USER $PROMPT_DIR$PROMPT_BRANCH"$'\n$ '
+case "$HOSTNAME" in
+	host1 )
+		COLOR_HOST="\033[0;32m" ;; # green
+	host2 )
+		COLOR_HOST="\033[1;34m" ;; # blue
+	* )
+		COLOR_HOST="\033[0;31m" ;; # red
+esac
+COLOR_PUNCT="\[\033[1;30m\]"
+COLOR_RESET="\[\033[00m\]"
+PROMPT_USER="\[\033[0;32m\]\u$COLOR_PUNCT@\[$COLOR_HOST\]\h$COLOR_RESET"
+PROMPT_DIR="\[\033[0;33m\]\w$COLOR_RESET"
+PROMPT_BRANCH="\[\033[35m\]\$(parse_git_branch)$COLOR_RESET"
+export PS1="$PROMPT_USER$COLOR_PUNCT:$PROMPT_DIR$PROMPT_BRANCH"$'\n$ '
 ```
 
 # Environment Variables
