@@ -29,3 +29,5 @@ if 'CXX' not in os.environ:
 ```
 
 Finally, if you normally use GCC via MSYS (as per https://github.com/valtron/llvm-stuff/wiki/Building-Python-extension-modules-with-MinGW), you'll have to remove/comment out `compiler=mingw32` in `~/pydistutils.cfg`.
+
+People sure do love their global variables...
