@@ -79,6 +79,10 @@ Probably redundant because of `pull.rebase`, but make extra sure you it doesn't 
 ```
 git config --global --add pull.ff only
 ```
+Use 3-way merge style markers for conflicts:
+```
+git config --global merge.conflictstyle zdiff3
+```
 
 ## Problems with `git gui`
 
