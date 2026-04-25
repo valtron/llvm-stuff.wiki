@@ -182,7 +182,7 @@ In `~/.config/git/config`, add
 ```
 [merge "twocol"]
 	name = two-column conflict formatter
-	driver = python3 /d/dev/twocol.py %O %A %B %S %X %Y
+	driver = python3 $DEV/twocol.py %O %A %B %S %X %Y
 ```
 In `~/.config/git/attributes`, add
 ```
