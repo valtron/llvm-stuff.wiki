@@ -99,7 +99,7 @@ source /usr/share/git/completion/git-completion.bash
 ## Better conflict presentation
 
 Create `$DEV/twocol.py`:
-```
+```python
 import sys
 import subprocess
 from pathlib import Path
