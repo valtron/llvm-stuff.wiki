@@ -202,6 +202,7 @@ ok line
 Each conflicted region line is prefixed by two characters, that are either space (nothing), plus (line added), or minus (line deleted).
 1. The first is what `ours` did
 2. The second is what `theirs` did
+
 In the example above, both `ours` and `theirs` removed `modified line base` and replaced it with different lines.
 
 # MSYS shell
