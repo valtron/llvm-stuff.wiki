@@ -100,20 +100,20 @@ source /usr/share/git/completion/git-completion.bash
 
 Create `$DEV/twocol.py`:
 ```python
+from typing import Iterator
 import sys
 import subprocess
 from pathlib import Path
 
 def main(*args: str) -> int:
 	if len(args) != 6:
-		print("got args", args)
 		print("usage: mymerge.py basef oursf theirsf baser oursr theirsr", file = sys.stderr)
 		return 2
 	base, ours, theirs, b, o, t = args
 	merged, rc = run_merge(base, ours, theirs)
 	result = transform(merged, b, o, t)
 	Path(ours).write_text(result)
-	return 1 if rc != 0 else 0
+	return rc
 
 def run_merge(base: str, ours: str, theirs: str) -> tuple[object, int]:
 	p = subprocess.run(
@@ -160,19 +160,16 @@ def transform(text: str, base: str, ours: str, theirs: str) -> str:
 		out.append('<<<<<<< conflict base={} ours={} theirs={}\n'.format(
 			base, ours, theirs,
 		))
-		emit_group(out, base_lines, ours_lines, theirs_lines)
+		for m, l in emit_group(base_lines, ours_lines, theirs_lines):
+			out.append(m + l)
 		out.append('>>>>>>> conflict end\n')
 	return ''.join(out)
 
-def emit_group(out: list[str], base_lines: list[str], ours_lines: list[str], theirs_lines: list[str]) -> None:
-	maxlen = max(len(base_lines), len(ours_lines), len(theirs_lines))
-	for i in range(maxlen):
-		b = base_lines[i] if i < len(base_lines) else None
-		o = ours_lines[i] if i < len(ours_lines) else None
-		t = theirs_lines[i] if i < len(theirs_lines) else None
-		if b is not None: out.append('--' + b)
-		if o is not None: out.append('+ ' + o)
-		if t is not None: out.append(' +' + t)
+def emit_group(b: list[str], o: list[str], t: list[str]) -> Iterator[tuple[str, str]]:
+	for i in range(max(len(b), len(o), len(t))):
+		if i < len(b): yield '--', b[i]
+		if i < len(o): yield '+ ', o[i]
+		if i < len(t): yield ' +', t[i]
 
 if __name__ == '__main__':
 	sys.exit(main(*sys.argv[1:]))
