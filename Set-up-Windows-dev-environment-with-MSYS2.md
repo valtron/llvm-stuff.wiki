@@ -96,6 +96,114 @@ Add this to the bottom of `~/.bashrc`:
 source /usr/share/git/completion/git-completion.bash
 ```
 
+## Better conflict presentation
+
+Create `$DEV/twocol.py`:
+```
+import sys
+import subprocess
+from pathlib import Path
+
+def main(*args: str) -> int:
+	if len(args) != 6:
+		print("got args", args)
+		print("usage: mymerge.py basef oursf theirsf baser oursr theirsr", file = sys.stderr)
+		return 2
+	base, ours, theirs, b, o, t = args
+	merged, rc = run_merge(base, ours, theirs)
+	result = transform(merged, b, o, t)
+	Path(ours).write_text(result)
+	return 1 if rc != 0 else 0
+
+def run_merge(base: str, ours: str, theirs: str) -> tuple[object, int]:
+	p = subprocess.run(
+		['git', 'merge-file', '-p', '--diff3', ours, base, theirs],
+		capture_output = True,
+		text = True,
+	)
+	return p.stdout, p.returncode
+
+def transform(text: str, base: str, ours: str, theirs: str) -> str:
+	lines = text.splitlines(keepends = True)
+	out = []
+	i = 0
+	while i < len(lines):
+		line = lines[i]
+		if not line.startswith('<<<<<<<'):
+			out.append(line)
+			i += 1
+			continue
+		# ours section
+		i += 1
+		ours_lines = []
+		while i < len(lines) and not lines[i].startswith('|||||||'):
+			ours_lines.append(lines[i])
+			i += 1
+		# base section
+		base_lines = []
+		if i < len(lines) and lines[i].startswith('|||||||'):
+			i += 1
+			while i < len(lines) and not lines[i].startswith('======='):
+				base_lines.append(lines[i])
+				i += 1
+		# skip =======
+		if i < len(lines) and lines[i].startswith('======='):
+			i += 1
+		# theirs section
+		theirs_lines = []
+		while i < len(lines) and not lines[i].startswith('>>>>>>>'):
+			theirs_lines.append(lines[i])
+			i += 1
+		# skip >>>>>>>
+		if i < len(lines):
+			i += 1
+		out.append('<<<<<<< conflict base={} ours={} theirs={}\n'.format(
+			base, ours, theirs,
+		))
+		emit_group(out, base_lines, ours_lines, theirs_lines)
+		out.append('>>>>>>> conflict end\n')
+	return ''.join(out)
+
+def emit_group(out: list[str], base_lines: list[str], ours_lines: list[str], theirs_lines: list[str]) -> None:
+	maxlen = max(len(base_lines), len(ours_lines), len(theirs_lines))
+	for i in range(maxlen):
+		b = base_lines[i] if i < len(base_lines) else None
+		o = ours_lines[i] if i < len(ours_lines) else None
+		t = theirs_lines[i] if i < len(theirs_lines) else None
+		if b is not None: out.append('--' + b)
+		if o is not None: out.append('+ ' + o)
+		if t is not None: out.append(' +' + t)
+
+if __name__ == '__main__':
+	sys.exit(main(*sys.argv[1:]))
+```
+
+In `~/.config/git/attributes`, add
+```
+* merge=twocol
+```
+and make sure git uses it:
+```sh
+git config --global core.attributesFile ~/.config/git/attributes
+```
+
+Now conflicts will be easier to read. Conflicted regions are shown as a [combined diff](https://git-scm.com/docs/git-diff#_combined_diff_format):
+```
+ok line
+ok line
+<<<<<<< conflict base=abc111 ours=abc222 theirs=abc333
+--modified line base
++ modified line ours
+ +modified line theirs
+>>>>>>> conflict end
+ok line
+ok line
+```
+Each conflicted region line is prefixed by two characters, that are either space (nothing), plus (line added), or minus (line deleted).
+1. The first is what `ours` did
+2. The second is what `theirs` did
+In the example above, both `ours` and `theirs` removed `modified line base` and replaced it with different lines.
+
 # MSYS shell
 
 `$DEV/msys2/*_shell.cmd` opens `$DEV/msys2/usr/bin/mintty.exe`, which has problems
