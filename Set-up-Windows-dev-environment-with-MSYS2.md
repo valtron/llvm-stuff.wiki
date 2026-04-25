@@ -75,13 +75,9 @@ git config --global --add pull.rebase true
 ```
 git config --global --add push.forceWithLease true
 ```
-Probably redundant because of `pull.rebase`, but make extra sure you it doesn't automatically create merges:
+Probably redundant because of `pull.rebase`, but make extra sure you don't automatically create merges:
 ```
 git config --global --add pull.ff only
-```
-Use 3-way merge style markers for conflicts:
-```
-git config --global merge.conflictstyle zdiff3
 ```
 
 ## Problems with `git gui`
