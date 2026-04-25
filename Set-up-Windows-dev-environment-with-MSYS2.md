@@ -181,10 +181,6 @@ In `~/.config/git/attributes`, add
 ```
 * merge=twocol
 ```
-and make sure git uses it:
-```sh
-git config --global core.attributesFile ~/.config/git/attributes
-```
 
 Now conflicts will be easier to read. Conflicted regions are shown as a [combined diff](https://git-scm.com/docs/git-diff#_combined_diff_format):
 ```
