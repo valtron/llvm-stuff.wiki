@@ -178,6 +178,12 @@ if __name__ == '__main__':
 	sys.exit(main(*sys.argv[1:]))
 ```
 
+In `~/.config/git/config`, add
+```
+[merge "twocol"]
+	name = two-column conflict formatter
+	driver = python3 /d/dev/twocol.py %O %A %B %S %X %Y
+```
 In `~/.config/git/attributes`, add
 ```
 * merge=twocol
