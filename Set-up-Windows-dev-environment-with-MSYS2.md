@@ -219,7 +219,13 @@ Put this in `~/.bashrc` for a custom prompt:
 
 ```
 function parse_git_branch() {
-	git branch 2> /dev/null | sed -e '/^[^*]/d' -e 's/* \(.*\)/ (\1)/'
+	if [ -d .jj ]; then
+		local b
+		b=$(jj log -r 'heads(::@ & bookmarks())' --limit 1 --no-graph -T 'bookmarks')
+		[ -n "$b" ] && printf ' (%s)' "$b"
+	else
+		git branch 2> /dev/null | sed -e '/^[^*]/d' -e 's/* \(.*\)/ (\1)/'
+	fi
 }
 case "$HOSTNAME" in
 	host1 )
